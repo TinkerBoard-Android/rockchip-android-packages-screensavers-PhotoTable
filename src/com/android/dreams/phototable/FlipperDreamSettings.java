@@ -28,6 +28,12 @@ import android.view.View;
 
 import java.util.LinkedList;
 
+//----------------------rk code---------------------------
+import android.content.pm.PackageManager;
+import android.Manifest;
+import android.widget.Toast;
+//--------------------------------------------------------
+
 /**
  * Settings panel for photo flipping dream.
  */
@@ -43,12 +49,51 @@ public class FlipperDreamSettings extends ListActivity {
     private MenuItem mSelectAll;
     private AsyncTask<Void, Void, Void> mLoadingTask;
 
+    //----------------------rk code---------------------------
+    private static final int PERMISSION_REQUEST_CODE = 1;
+    private final String[] PERMISSION_LIST = new String[] {
+            Manifest.permission.READ_MEDIA_IMAGES,
+            Manifest.permission.READ_MEDIA_VIDEO,
+            Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED,
+    };
+    //--------------------------------------------------------
+
     @Override
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
         mSettings = getSharedPreferences(PREFS_NAME, 0);
-        init();
+
+        //----------------------rk modify it---------------------------
+        if (hasDeniedPermission()) {
+            requestPermissions(PERMISSION_LIST, PERMISSION_REQUEST_CODE);
+        }
+        //--------------------------------------------------------
     }
+
+    //----------------------rk code---------------------------
+    private boolean hasDeniedPermission() {
+        for (String temp : PERMISSION_LIST) {
+            int checkPermission = checkSelfPermission(temp);
+            if (checkPermission != PackageManager.PERMISSION_GRANTED) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (PERMISSION_REQUEST_CODE == requestCode) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                //init();//will do onresume, not need init again
+            } else {
+                String toast_text = getResources().getString(R.string.err_permission);
+                Toast.makeText(this, toast_text, Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        }
+    }
+    //--------------------------------------------------------
 
     @Override
     protected void onResume(){
