@@ -29,8 +29,11 @@ import android.view.View;
 import java.util.LinkedList;
 
 //----------------------rk code---------------------------
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.Manifest;
+import android.net.Uri;
+import android.provider.Settings;
 import android.widget.Toast;
 //--------------------------------------------------------
 
@@ -65,7 +68,8 @@ public class FlipperDreamSettings extends ListActivity {
 
         //----------------------rk modify it---------------------------
         if (hasDeniedPermission()) {
-            requestPermissions(PERMISSION_LIST, PERMISSION_REQUEST_CODE);
+            //requestPermissions(PERMISSION_LIST, PERMISSION_REQUEST_CODE);
+            jump2AppInfoPage();
         }
         //--------------------------------------------------------
     }
@@ -92,6 +96,16 @@ public class FlipperDreamSettings extends ListActivity {
                 finish();
             }
         }
+    }
+
+    private void jump2AppInfoPage() {
+        String toast_text = getResources().getString(R.string.warn_granted_permission);
+        Toast.makeText(this, toast_text, Toast.LENGTH_SHORT).show();
+        finish();
+        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+        Uri uri = Uri.fromParts("package", getPackageName(), null);
+        intent.setData(uri);
+        startActivity(intent);
     }
     //--------------------------------------------------------
 

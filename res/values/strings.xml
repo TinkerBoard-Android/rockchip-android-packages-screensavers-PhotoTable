@@ -49,5 +49,6 @@
 
     <!-- ======rk code====== -->
     <string name="err_permission">Permission err</string>
+    <string name="warn_granted_permission">Please try again after granted permission</string>
     <!-- =================== -->
 </resources>
