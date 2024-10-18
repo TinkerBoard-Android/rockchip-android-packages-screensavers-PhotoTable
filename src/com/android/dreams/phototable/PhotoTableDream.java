@@ -26,7 +26,9 @@ public class PhotoTableDream extends DreamService {
     @Override
     public void onDreamingStarted() {
         super.onDreamingStarted();
-        setInteractive(true);
+        //---------rk modify---------
+        setInteractive(false);
+        //---------------------------
 
         BummerView bummer = (BummerView) findViewById(R.id.bummer);
         if (bummer != null) {
